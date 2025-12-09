@@ -468,7 +468,9 @@ do var = 1,size(fields)
     fields(indexof_ps)%long_name = 'air_pressure_thickness'
     fields(indexof_ps)%npz = self%npz
     ! Create io name lookup
-    call field_io_names_local%set("air_pressure_thickness", "delp")
+    if (.not. field_io_names_local%has("air_pressure_thickness")) then
+      call field_io_names_local%set("air_pressure_thickness", "delp")
+    end if
   endif
 
   ! Get file to use
@@ -931,6 +933,9 @@ if (trim(field%long_name) == 'northward_wind_at_surface') io_file = 'surface_win
 
 ! Orog variables if name contains orog
 if (index(trim(field%long_name), 'orog') /= 0) io_file = 'orography'
+
+! Fraction of land is in the orography file
+if (index(trim(field%long_name), 'fraction_of_land') /= 0) io_file = 'orography'
 
 ! Cold start variables if name contains cold
 if (index(trim(field%long_name), 'cold') /= 0) io_file = 'cold'
